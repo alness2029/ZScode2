@@ -1,0 +1,3 @@
+flask
+# optional: opens the app in its own window instead of the browser
+pywebview

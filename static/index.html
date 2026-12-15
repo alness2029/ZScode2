@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZScode</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <span class="name">ZScode</span>
+      <nav role="tablist">
+        <button role="tab" class="tab active" data-view="review" aria-selected="true">
+          Review
+        </button>
+        <button role="tab" class="tab" data-view="rubric" aria-selected="false">Rubric</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="view-review" class="view">
+        <div class="card">
+          <fieldset>
+            <legend class="label">Who is this for?</legend>
+            <label><input type="radio" name="mode" value="vibecoder" /> Vibe coder</label>
+            <label
+              ><input type="radio" name="mode" value="novice" checked /> Novice programmer</label
+            >
+            <label><input type="radio" name="mode" value="programmer" /> Programmer</label>
+          </fieldset>
+
+          <div class="sources">
+            <button type="button" class="source-btn" data-source="upload">Upload files</button>
+            <button type="button" class="source-btn active" data-source="paste">Paste code</button>
+          </div>
+
+          <div id="src-upload" hidden>
+            <div id="drop" class="drop">
+              <p>Drop files or a folder here</p>
+              <div class="buttons">
+                <label class="btn"
+                  >Choose files<input id="pick-files" type="file" multiple hidden
+                /></label>
+                <label class="btn"
+                  >Choose folder<input id="pick-folder" type="file" webkitdirectory multiple hidden
+                /></label>
+              </div>
+            </div>
+            <p class="muted small">
+              Skips node_modules, .git, build folders, images and other binary files.
+            </p>
+          </div>
+
+          <div id="src-paste">
+            <label class="label" for="paste-name">File name</label>
+            <input id="paste-name" class="input" placeholder="app.py" />
+            <textarea
+              id="paste-code"
+              class="paste"
+              aria-label="Code"
+              spellcheck="false"
+              placeholder="Paste code here"
+            ></textarea>
+            <button id="add-paste" class="btn small" type="button">Add as another file</button>
+          </div>
+
+          <ul id="file-list" class="file-list"></ul>
+          <p id="file-total" class="muted small"></p>
+
+          <label class="label" for="note"
+            >What is it supposed to do?
+            <span class="muted">(optional, improves the review)</span></label
+          >
+          <input id="note" class="input" placeholder="A to-do web app with login" />
+
+          <div class="actions">
+            <button id="run" class="btn primary" type="button">Review code</button>
+            <button id="sample" class="btn" type="button">Load sample project</button>
+            <label class="depth"
+              >Depth
+              <select id="depth">
+                <option value="">Standard</option>
+                <option value="thorough">Thorough (slowest)</option>
+                <option value="balanced">Balanced</option>
+                <option value="fast">Fast</option>
+              </select>
+            </label>
+          </div>
+          <p class="muted small">Reviews only read your code. They never run it.</p>
+        </div>
+
+        <div id="progress" class="card" hidden>
+          <h2 id="progress-title">Reviewing…</h2>
+          <ol class="steps">
+            <li data-step="prescan">Automated checks</li>
+            <li data-step="review">Review against the rubric</li>
+            <li data-step="score">Score and grade</li>
+          </ol>
+          <p id="progress-msg" class="muted"></p>
+          <button id="cancel" class="btn small" type="button">Cancel</button>
+        </div>
+
+        <div id="error" class="card" role="alert" hidden></div>
+        <div id="report"></div>
+      </section>
+
+      <section id="view-rubric" class="view" hidden>
+        <div class="card">
+          <h1>The rubric</h1>
+          <p class="muted">
+            Every project is judged on the same criteria. The reviewer marks each one pass, partial
+            or fail, with evidence, and the app works out the score from those marks.
+          </p>
+          <div id="rubric-rules"></div>
+        </div>
+        <div id="rubric-body"></div>
+      </section>
+    </main>
+  </body>
+</html>
