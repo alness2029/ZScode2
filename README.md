@@ -1,3 +1,34 @@
+# Info
+
+The problem this app intends to solve is common common code insecurities prevelant in vibecoded programs. This includes secrets in code, errors, or vunerabilities. 
+
+The target audience for this app is anyone who codes, though this is more so intended for code that dosen't require compilation. 
+
+The current solution to this problem is often AI, which this uses in addition to hardcoded rules to prevent the exposure of secrets. 
+
+
+
+
+## Limits and ethics
+
+- Projects can be up to 400,000 characters.
+- Reviews are lost when you close the app, so download the report if you want to keep it.
+- The originality check can't search the internet. It only catches copied code that Claude recognises,
+  and licence or credit comments.
+- The "signs of AI generation" section is a guess. Nothing can detect that reliably.
+- An AI subscription is required
+
+As for ethics those who firmly oppose AI may have issue with their code being verifed, nd thus trained on by a model.
+
+# Function
+
+ZScode reviews code you paste or upload and scores it against a fixed rubric. Every problem comes with
+a plain-language explanation and a fix. It can write the fixes for you, suggest improvements and answer
+questions about the review.
+
+
+
+
 # AI Agknowledgment
 
 ```
@@ -10,13 +41,6 @@ AI was was used to double check / optimize parts of the code but was never allow
 
 
 ```
-
-
-# ZScode
-
-ZScode reviews code you paste or upload and scores it against a fixed rubric. Every problem comes with
-a plain-language explanation and a fix. It can write the fixes for you, suggest improvements and answer
-questions about the review.
 
 ## Setup and running
 
@@ -48,13 +72,7 @@ instead, which is always the case on Linux.
 If you upload your own project, you can let Claude run its tests while fixing it. That happens in a
 temporary copy, but it isn't a full sandbox, so only do it with code you trust.
 
-## Limits
 
-- Projects can be up to 400,000 characters.
-- Reviews are lost when you close the app, so download the report if you want to keep it.
-- The originality check can't search the internet. It only catches copied code that Claude recognises,
-  and licence or credit comments.
-- The "signs of AI generation" section is a guess. Nothing can detect that reliably.
 
 ## Tests
 
